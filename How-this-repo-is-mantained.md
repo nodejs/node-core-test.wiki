@@ -3,14 +3,20 @@ commits are chrry-picked from node core, using this procedure:
 
 ```
 git fetch https://github.com/nodejs/node.git main
-git cherry-pick -x FETCH_HEAD # instead of FETCH_HEAD, you can use a commit SHA
+git cherry-pick -x FETCH_HEAD # instead of FETCH_HEAD, set the commit SHA you want to backport
 # ... resolve conflicts ...
-# replace the URL in the files with the new git SHA
+# ... replace the URL in the files with the new git SHA ...
+# ...
+# Run the linter and the tests:
 npm run test:lint:fix && npm run test:unit
-# fix the failing tests, add the missing primordials, etc.
+# ... fix the failing tests, add the missing primordials, etc.
+# ...
+# Re-run the tests before committing:
 npm run test:lint:fix && npm run test:unit
+# Stage the files:
 git add .
-git commit -S
+# Commit (using -S so the commit show with the "Verified" on GitHub):
+git commit -S # (amend the commit title so it respects Conventional commit)
 ```
 
 A few things to have in mind:
