@@ -19,6 +19,9 @@ git add .
 git commit -S # (amend the commit title so it respects Conventional commit)
 ```
 
+you might need to add a GPG-key to your account to run `commit -S`,
+see https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key
+
 A few things to have in mind:
 
 - `primordials` is not available on user-land modules, replace it with
